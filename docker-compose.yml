@@ -1,0 +1,14 @@
+services:
+  acolhe-caps:
+    build: .
+    container_name: acolhe-caps
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Mude para "1" se quiser que o container consulte as APIs do IBGE/CNES ao iniciar e a cada 24h:
+      - ATUALIZAR_ONLINE=0
+    volumes:
+      # Mantém o banco de dados SQLite e as amostras persistidos na pasta ./data
+      - ./data:/app/data
+    restart: unless-stopped
